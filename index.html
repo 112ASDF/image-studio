@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="用中转站 key 调用可配置图像模型的图像工作台。">
+    <title>image studio · codex workspace</title>
+    <link rel="stylesheet" href="./styles.css?v=20261209-23">
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="header-inner">
+        <a class="brand" href="#top" aria-label="Image Studio 首页">
+          <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="brand-name">image studio</span>
+        </a>
+        <div class="header-center">
+          <span class="workspace-label">工作区</span>
+          <span class="workspace-name">未命名画布</span>
+        </div>
+        <div class="header-actions">
+          <span class="connection-status" data-role="hero-status"><span class="status-dot" aria-hidden="true"></span>尚未连接</span>
+          <button class="header-button" type="button" data-action="open-settings" aria-label="打开设置">
+            <svg aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="M10 2.7v2M10 15.3v2M17.3 10h-2M4.7 10h-2M15.16 4.84l-1.42 1.42M6.26 13.74l-1.42 1.42M15.16 15.16l-1.42-1.42M6.26 6.26 4.84 4.84" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><circle cx="10" cy="10" r="3.1" stroke="currentColor" stroke-width="1.4"/></svg>
+            设置
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="top" class="workspace">
+      <section class="feed-shell" id="workbench" aria-labelledby="feed-title">
+        <div class="feed-header">
+          <div>
+            <span class="eyebrow">生成记录</span>
+            <h1 id="feed-title">你的图像工作区</h1>
+          </div>
+          <div class="feed-tools">
+            <span class="feed-status"><span class="status-dot" aria-hidden="true"></span><span data-role="stage-status">待命</span></span>
+            <button class="text-button" type="button" data-action="clear-gallery">清空记录</button>
+          </div>
+        </div>
+
+        <div class="feed-list" data-role="result-grid">
+          <div class="feed-empty" data-role="preview-empty">
+            <div class="empty-mark" aria-hidden="true"><span></span><span></span><span></span></div>
+            <strong>还没有生成结果</strong>
+            <p>在下方输入描述，按回车开始生成。</p>
+          </div>
+          <div class="feed-loading" data-role="preview-loading" hidden>
+            <span class="loader" aria-hidden="true"></span>
+            <div>
+              <strong>正在生成图像</strong>
+              <small data-role="loading-detail">请求发送中…</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="workspace-meta">
+          <span>模型 <strong data-role="model-name">gpt-image-2.5</strong></span>
+          <span>尺寸 <strong data-role="stage-size">1024 × 1024</strong></span>
+          <span>接口 <strong data-role="endpoint-status">未配置</strong></span>
+          <span>密钥 <strong data-role="key-status">未保存</strong></span>
+          <span class="meta-spacer"></span>
+          <span class="keyboard-hint"><kbd>Enter</kbd> 生成 <kbd>Shift</kbd><span>+</span><kbd>Enter</kbd> 换行</span>
+        </div>
+      </section>
+    </main>
+
+    <section class="composer-dock" aria-label="生成输入区">
+      <div class="composer-wrap">
+        <form class="composer" data-role="composer-form">
+          <div class="composer-topline">
+            <span class="composer-label">描述你想看到的画面</span>
+            <span class="prompt-count" data-role="prompt-count">0 / 2000</span>
+          </div>
+          <div class="prompt-box">
+            <textarea id="prompt" name="prompt" rows="1" required placeholder="输入提示词，按回车生成…"></textarea>
+            <button class="send-button" type="submit" data-role="generate-button" aria-label="生成图像">
+              <svg aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="M10 16V4M5.5 8.5 10 4l4.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+          <div class="composer-bottomline">
+            <div class="composer-actions">
+              <label class="attach-button" for="reference-image" title="上传多张参考图">
+                <span class="attach-plus" aria-hidden="true">＋</span>
+                <span>参考图</span>
+                <input id="reference-image" name="referenceImage" type="file" accept="image/png,image/jpeg,image/webp" multiple>
+              </label>
+              <div class="reference-preview-list" data-role="reference-preview-list" hidden aria-live="polite"></div>
+              <details class="parameter-menu">
+                <summary>参数</summary>
+                <div class="parameter-popover">
+                  <label class="select-field" for="size"><span>尺寸</span><select id="size" name="size"><option value="1024x1024">1024 × 1024</option><option value="1536x1024">1536 × 1024</option><option value="1024x1536">1024 × 1536</option></select></label>
+                  <label class="select-field" for="quality"><span>质量</span><select id="quality" name="quality"><option value="high">high</option><option value="medium">medium</option><option value="low">low</option></select></label>
+                  <label class="select-field" for="count"><span>张数</span><select id="count" name="count"><option value="1">1 张</option><option value="2">2 张</option><option value="3">3 张</option><option value="4">4 张</option></select></label>
+                  <label class="field field--negative" for="negative-prompt"><span>不希望出现</span><input id="negative-prompt" name="negativePrompt" type="text" placeholder="可选"></label>
+                </div>
+              </details>
+              <button class="preset-button" type="button" data-preset="电影感，35mm 胶片质感，低饱和度，柔和的侧光">电影感</button>
+              <button class="preset-button" type="button" data-preset="产品摄影，干净背景，柔和阴影，商业棚拍">产品摄影</button>
+            </div>
+            <div class="composer-note">支持粘贴、拖入或点击＋上传参考图</div>
+          </div>
+          <div class="error-message" data-role="error" role="alert" hidden></div>
+        </form>
+      </div>
+    </section>
+
+    <div class="image-context-menu" data-role="image-context-menu" hidden>
+      <button type="button" data-action="copy-image">复制图片</button>
+      <button type="button" data-action="copy-image-url">复制图片地址</button>
+    </div>
+
+    <dialog class="lightbox" data-role="lightbox-dialog" aria-label="查看生成图片">
+      <button class="lightbox-close" type="button" data-action="close-lightbox" aria-label="关闭预览">×</button>
+      <img data-role="lightbox-image" src="" alt="生成结果大图">
+    </dialog>
+
+    <dialog class="settings-dialog" data-role="settings-dialog" aria-labelledby="settings-title">
+      <form class="settings-card" data-role="settings-form" novalidate>
+        <div class="settings-head">
+          <div>
+            <span class="eyebrow">连接</span>
+            <h2 id="settings-title">连接你的中转站</h2>
+            <p>可填写中转站首页，保存时会自动补全为生图路径。有参考图时会自动切换到对应的图片编辑路径。</p>
+          </div>
+          <button class="icon-button" type="button" data-action="close-settings" aria-label="关闭设置">×</button>
+        </div>
+        <label class="field" for="endpoint"><span>中转站 endpoint</span><input id="endpoint" name="endpoint" type="url" inputmode="url" autocomplete="url" placeholder="https://your-relay.example"></label>
+        <label class="field" for="api-key"><span>API key</span><input id="api-key" name="apiKey" type="password" autocomplete="off" placeholder="sk-…"></label>
+        <div class="model-field">
+          <div class="model-field-head"><label class="field" for="model"><span>模型名称</span><input id="model" name="model" type="text" list="image-model-options" autocomplete="off" value="gpt-image-2.5" placeholder="gpt-image-2.5"></label><button class="button button--quiet model-discover" type="button" data-action="discover-models">检索可用模型</button></div>
+          <datalist id="image-model-options"><option value="gpt-image-2.5-flare"></option><option value="gpt-image-2.5-sunburst"></option><option value="gpt-image-2"></option><option value="gpt-image-1"></option></datalist>
+          <div class="model-results" data-role="model-results" hidden></div>
+        </div>
+        <p class="settings-note">模型名称会原样发送给中转站。点击“检索可用模型”会读取中转站账号组的模型列表，选择后保存即可切换。</p>
+        <p class="settings-note">key 只保存在当前浏览器的 localStorage，不会上传到本页面之外的服务。</p>
+        <div class="settings-footer"><button class="button button--quiet" type="button" data-action="clear-settings">清除配置</button><button class="button button--primary" type="button" data-action="save-settings">保存配置</button></div>
+      </form>
+    </dialog>
+
+    <div class="toast" data-role="toast" hidden></div>
+    <script src="./app.js?v=20261209-23"></script>
+  </body>
+</html>
